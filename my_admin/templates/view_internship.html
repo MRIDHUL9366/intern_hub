@@ -1,0 +1,327 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View / Update Internship</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --success: #10b981;
+            --success-hover: #059669;
+            --border: #cbd5e1;
+            --border-light: #e2e8f0;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-primary);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: var(--text-primary);
+            padding: 3rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1.5px solid var(--border-light);
+        }
+
+        .header h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            padding: 0.55rem 1.1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: #e2e8f0;
+            color: var(--text-primary);
+            transform: translateX(-2px);
+        }
+
+        .image-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1.5px dashed var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .image-section img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.25rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 500;
+            font-family: inherit;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            transition: var(--transition);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            max-width: 300px;
+            padding: 0.4rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        input[type="file"]::file-selector-button {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            padding: 0.35rem 0.7rem;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            margin-right: 0.75rem;
+            transition: var(--transition);
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: #e2e8f0;
+            color: var(--text-primary);
+        }
+
+        input:focus,
+        textarea:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--bg-card);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .update-btn {
+            grid-column: span 2;
+            width: 100%;
+            padding: 0.85rem;
+            background: linear-gradient(135deg, var(--success) 0%, #34d399 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .update-btn:hover {
+            background: linear-gradient(135deg, var(--success-hover) 0%, #059669 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 1.5rem 1rem; }
+            .container { padding: 1.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .update-btn { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>View & Update Internship</h2>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            ← Dashboard
+        </a>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="image-section">
+
+            {% if internship.image %}
+                <img src="{{ internship.image.url }}"
+                     alt="{{ internship.title }}">
+            {% endif %}
+
+            <input type="file" name="image">
+
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Internship Title</label>
+                <input type="text"
+                       name="title"
+                       value="{{ internship.title }}">
+            </div>
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text"
+                       name="company_name"
+                       value="{{ internship.company_name }}">
+            </div>
+
+            <div class="form-group">
+                <label>Qualification</label>
+                <input type="text"
+                       name="qualification"
+                       value="{{ internship.qualification }}">
+            </div>
+
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text"
+                       name="location"
+                       value="{{ internship.location }}">
+            </div>
+
+            <div class="form-group">
+                <label>Stipend</label>
+                <input type="text"
+                       name="stipend"
+                       value="{{ internship.stipend }}">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Skills Required</label>
+                <textarea rows="4"
+                          name="skills_required">{{ internship.skills_required }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Description</label>
+                <textarea rows="6"
+                          name="description">{{ internship.description }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Application Deadline</label>
+                <input type="date"
+                       name="application_deadline"
+                       value="{{ internship.application_deadline|date:'Y-m-d' }}">
+            </div>
+
+            <button type="submit" class="update-btn">
+                Update Internship
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

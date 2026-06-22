@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ internship.title }} | Details</title>
+
+    <style>
+        /* Modern CSS Variables for consistency */
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body{
+            background: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar{
+            background: var(--dark-bg);
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .logo{
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a{
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover{
+            color: white;
+        }
+
+        .nav-links .logout-btn{
+            background: var(--danger);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .nav-links .logout-btn:hover{
+            background: var(--danger-hover);
+        }
+
+        /* Container Wrapper */
+        .detail-wrapper {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto 60px auto;
+        }
+
+        /* Back Button Actions Row */
+        .actions-bar {
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+            transform: translateX(-3px);
+        }
+
+        /* Main Details Card */
+        .detail-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #f1f5f9;
+        }
+
+        .detail-cover {
+            width: 100%;
+            height: 280px;
+            position: relative;
+            background: #e2e8f0;
+        }
+
+        .detail-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-content {
+            padding: 35px;
+        }
+
+        /* Header Portion */
+        .detail-header {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+        }
+
+        .detail-header h1 {
+            color: var(--dark-bg);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .company-title {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Information Grid Grid */
+        .quick-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #edf2f7;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .info-item .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .info-item .value {
+            font-size: 16px;
+            color: var(--dark-bg);
+            font-weight: 600;
+        }
+
+        .stipend-value {
+            color: #10b981 !important; /* Green Accent for Money */
+        }
+
+        /* Description Body */
+        .detail-body h3 {
+            color: var(--dark-bg);
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .detail-body p {
+            color: var(--text-main);
+            margin-bottom: 24px;
+            white-space: pre-line; /* Respects line breaks from backend database storage */
+        }
+
+        /* Dynamic Apply CTA Footer Button */
+        .apply-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .apply-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Internship Portal</div>
+        <div class="nav-links">
+            <a href="">Home</a>
+            <a href="" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="detail-wrapper">
+
+        <div class="actions-bar">
+            <a href="javascript:history.back()" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <div class="detail-card">
+
+            <div class="detail-cover">
+                {% if internship.image %}
+                    <img src="{{ internship.image.url }}" alt="{{ internship.title }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/900x300" alt="Default Cover Image">
+                {% endif %}
+            </div>
+
+            <div class="detail-content">
+
+                <div class="detail-header">
+                    <h1>{{ internship.title }}</h1>
+                    <div class="company-title">{{ internship.company_name }}</div>
+                </div>
+
+                <div class="quick-info-grid">
+                    <div class="info-item">
+                        <span class="label">Location</span>
+                        <span class="value">{{ internship.location }}</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="label">Minimum Qualification</span>
+                        <span class="value">{{ internship.qualification }}</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="label">Monthly Stipend</span>
+                        <span class="value stipend-value">₹{{ internship.stiped_amount|default:internship.stipend }}</span>
+                    </div>
+                </div>
+
+                <div class="detail-body">
+                    <h3>Internship Description & Key Responsibilities</h3>
+
+                    <p>
+                        {% if internship.description %}
+                            {{ internship.description }}
+                        {% else %}
+                            We are looking for a highly motivated individual to join our team as a {{ internship.title }}. In this role, you will get the opportunity to work closely with senior professionals, learn industry best practices, and make meaningful contributions to active real-world operations. Candidates possessing a background matching "{{ internship.qualification }}" are encouraged to complete their applications.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <a href="#" class="apply-btn">Apply Now for this Internship</a>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
